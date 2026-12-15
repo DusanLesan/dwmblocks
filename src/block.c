@@ -3,6 +3,7 @@
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
+#include <signal.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -66,6 +67,13 @@ int block_execute(block *const block, const uint8_t button) {
     }
 
     if (block->fork_pid == 0) {
+        sigset_t mask;
+        (void)sigemptyset(&mask);
+        for (int sig = SIGRTMIN; sig <= SIGRTMAX; ++sig) {
+            (void)sigaddset(&mask, sig);
+        }
+        (void)sigprocmask(SIG_SETMASK, &mask, NULL);
+
         const int write_fd = block->pipe[WRITE_END];
         int status = close(block->pipe[READ_END]);
 

@@ -24,6 +24,7 @@
 	X("", "internet", 5, 4) \
 	X("", "volume", 0, 5) \
 	X("", "bluetooth", 120, 15) \
+	X("", "kb-battery", 0, 7) \
 	X("", "clock", 10, 6)
 
 #endif  // CONFIG_H
